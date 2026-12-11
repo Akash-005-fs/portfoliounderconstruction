@@ -1,0 +1,30 @@
+{
+  "files": {
+    "main.css": "/portfoliounderconstruction/static/css/main.c72a46d0.css",
+    "main.js": "/portfoliounderconstruction/static/js/main.ed8dd59a.js",
+    "static/js/453.98c3fb33.chunk.js": "/portfoliounderconstruction/static/js/453.98c3fb33.chunk.js",
+    "static/media/Dendritic River Delta Tapestry.png": "/portfoliounderconstruction/static/media/Dendritic River Delta Tapestry.1929469b508fd4a99b90.png",
+    "static/media/Warm Neural Network in Ivory Tones.png": "/portfoliounderconstruction/static/media/Warm Neural Network in Ivory Tones.39b6974af0a775f7a7e3.png",
+    "static/media/Teal and Amber Spiral Staircase.png": "/portfoliounderconstruction/static/media/Teal and Amber Spiral Staircase.f90920fbb41b516e8197.png",
+    "static/media/galaxy.jpg": "/portfoliounderconstruction/static/media/galaxy.c1e8d176e4e53a3011c3.jpg",
+    "static/media/portriat.png": "/portfoliounderconstruction/static/media/portriat.b2e05c2521dfccbe9ca8.png",
+    "static/media/Exploded View of a Mechanical Disk Device.png": "/portfoliounderconstruction/static/media/Exploded View of a Mechanical Disk Device.718d9e6d9064ff587d80.png",
+    "static/media/Silhouetted Reflection in an Antique Mirror.png": "/portfoliounderconstruction/static/media/Silhouetted Reflection in an Antique Mirror.f180386e69de8cf9c5bc.png",
+    "static/media/complexpatterns.jpg": "/portfoliounderconstruction/static/media/complexpatterns.6a0f298f88c0c26e037f.jpg",
+    "static/media/flamingoblue.jpg": "/portfoliounderconstruction/static/media/flamingoblue.c9b9c272440da60ee41a.jpg",
+    "static/media/spiral.jpg": "/portfoliounderconstruction/static/media/spiral.fa88ce839060d9e82357.jpg",
+    "static/media/ntscn-color.webp": "/portfoliounderconstruction/static/media/ntscn-color.2c612b539019fdbe3515.webp",
+    "static/media/dune.jpg": "/portfoliounderconstruction/static/media/dune.6859382e54a570db15f7.jpg",
+    "static/media/helicopter.jpg": "/portfoliounderconstruction/static/media/helicopter.1941c1bc56e7824c03ca.jpg",
+    "static/media/flamingobrown.jpg": "/portfoliounderconstruction/static/media/flamingobrown.1990243ca607dd62091c.jpg",
+    "static/media/parachute.jpg": "/portfoliounderconstruction/static/media/parachute.7e0215ab2c343db0b5f8.jpg",
+    "index.html": "/portfoliounderconstruction/index.html",
+    "main.c72a46d0.css.map": "/portfoliounderconstruction/static/css/main.c72a46d0.css.map",
+    "main.ed8dd59a.js.map": "/portfoliounderconstruction/static/js/main.ed8dd59a.js.map",
+    "453.98c3fb33.chunk.js.map": "/portfoliounderconstruction/static/js/453.98c3fb33.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c72a46d0.css",
+    "static/js/main.ed8dd59a.js"
+  ]
+}
