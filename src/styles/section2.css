@@ -1,0 +1,281 @@
+
+.section2 {
+  width: 100%;
+  padding: 110px 6%;
+  background: #fff;
+  color: #111;
+  overflow: hidden;
+}
+
+/* TOPLINE */
+
+.section2-topline,
+.section2-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #777;
+}
+
+/* MAIN INTRO */
+
+.section2-main {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 10%;
+  align-items: center;
+  margin: 125px 0 120px;
+}
+
+/* PORTRAIT */
+
+.section2-visual {
+  width: 100%;
+  max-width: 440px;
+}
+
+.section2-image-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #eee;
+}
+
+.section2-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: filter 0.6s ease, transform 0.8s ease;
+}
+
+.section2-image-wrap:hover .section2-portrait {
+  filter: grayscale(0%);
+  transform: scale(1.025);
+}
+
+.section2-image-caption {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #888;
+  margin-top: 15px;
+}
+
+/* INTRO TEXT */
+
+.section2-intro {
+  max-width: 690px;
+}
+
+.section2-eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888;
+  margin-bottom: 28px;
+}
+
+.section2-intro h2 {
+  font-size: clamp(65px, 9vw, 125px);
+  line-height: 0.9;
+  letter-spacing: -7px;
+  font-weight: 400;
+  margin: 0 0 45px;
+}
+
+.section2-lead {
+  max-width: 600px;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.45;
+  letter-spacing: -0.6px;
+  margin: 0 0 27px;
+}
+
+.section2-description {
+  max-width: 570px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #777;
+  margin: 0 0 17px;
+}
+
+/* THREE DETAIL BLOCKS */
+
+.section2-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  border-top: 1px solid #ccc;
+  padding-top: 28px;
+}
+
+.section2-detail {
+  position: relative;
+  padding: 15px 0 25px;
+}
+
+.section2-detail-number {
+  display: block;
+  font-size: 10px;
+  color: #999;
+  margin-bottom: 35px;
+}
+
+.section2-detail h3 {
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.7px;
+  margin: 0 0 16px;
+}
+
+.section2-detail p {
+  max-width: 330px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #777;
+  margin: 0;
+}
+
+/* OUTRO */
+
+.section2-outro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  border-top: 1px solid #ccc;
+  margin-top: 100px;
+  padding-top: 50px;
+}
+
+.section2-outro h3 {
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 1;
+  letter-spacing: -3px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.section2-outro span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #777;
+  padding-bottom: 8px;
+}
+
+/* FOOTER */
+
+.section2-footer {
+  border-top: 1px solid #ddd;
+  margin-top: 100px;
+  padding-top: 22px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .section2-main {
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 7%;
+  }
+
+  .section2-intro h2 {
+    letter-spacing: -4px;
+  }
+
+  .section2-details {
+    gap: 3%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .section2 {
+    padding: 75px 6%;
+  }
+
+  .section2-topline,
+  .section2-footer {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .section2-main {
+    grid-template-columns: 1fr;
+    gap: 55px;
+    margin: 85px 0;
+  }
+
+  .section2-visual {
+    max-width: 100%;
+  }
+
+  .section2-image-wrap {
+    aspect-ratio: 5 / 4;
+  }
+
+  .section2-intro h2 {
+    font-size: clamp(68px, 16vw, 95px);
+    letter-spacing: -4px;
+    margin-bottom: 35px;
+  }
+
+  .section2-lead {
+    font-size: 22px;
+  }
+
+  .section2-description {
+    font-size: 13px;
+  }
+
+  .section2-details {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .section2-detail {
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0 30px;
+  }
+
+  .section2-detail-number {
+    margin-bottom: 20px;
+  }
+
+  .section2-outro {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 75px;
+    padding-top: 35px;
+  }
+
+  .section2-outro h3 {
+    letter-spacing: -2px;
+  }
+
+  .section2-footer {
+    margin-top: 75px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+  .section2-topline,
+  .section2-footer {
+    font-size: 7px;
+  }
+
+  .section2-intro h2 {
+    font-size: 65px;
+  }
+
+  .section2-outro h3 {
+    font-size: 42px;
+  }
+}

@@ -1,0 +1,635 @@
+
+/* =====================================================
+   SECTION 01 — AREAS OF INTEREST
+   Premium Infinite Editorial Carousel
+===================================================== */
+
+.interests-section {
+  --section-bg: #050505;
+  --text-primary: #f5f5f5;
+  --text-secondary: #999999;
+  --text-muted: #777777;
+  --card-gap: 20px;
+
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 5%;
+  overflow: hidden;
+  background: var(--section-bg);
+  color: var(--text-primary);
+}
+
+.interests-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* =====================================================
+   TOPLINE
+===================================================== */
+
+.interests-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+  color: var(--text-secondary);
+  font-family: Georgia, serif;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.interests-header {
+  padding: 40px 0 30px;
+}
+
+.interests-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.interests-header p {
+  max-width: 620px;
+  margin: 13px 0 0;
+  color: var(--text-secondary);
+
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+}
+
+/* =====================================================
+   INFINITE MARQUEE
+===================================================== */
+
+.interests-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 2.5%,
+    #000 97.5%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 2.5%,
+    #000 97.5%,
+    transparent 100%
+  );
+}
+
+.interests-track {
+  display: flex;
+  width: max-content;
+  animation: interests-scroll 36s linear infinite;
+  will-change: transform;
+}
+
+.interests-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: var(--card-gap);
+  padding-right: var(--card-gap);
+}
+
+/* Pause for interaction */
+
+.interests-marquee:hover .interests-track,
+.interests-marquee:focus-within .interests-track {
+  animation-play-state: paused;
+}
+
+/* Seamless loop */
+
+@keyframes interests-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* =====================================================
+   CARD STRUCTURE
+===================================================== */
+
+.interest-card {
+  position: relative;
+  isolation: isolate;
+
+  display: block;
+  flex: 0 0 clamp(300px, 29vw, 420px);
+
+  aspect-ratio: 0.82 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+
+  background: #171717;
+  color: #ffffff;
+  text-decoration: none;
+
+  outline-offset: 4px;
+}
+
+/* =====================================================
+   CARD IMAGE — COLOUR BY DEFAULT
+===================================================== */
+
+.interest-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  /* Original colour visible initially */
+  filter: grayscale(0%) saturate(1);
+
+  transform: scale(1);
+
+  transition:
+    transform 850ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 650ms ease;
+}
+
+/* =====================================================
+   DEFAULT GRADIENT
+===================================================== */
+
+.interest-card-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.42) 24%,
+    rgba(0, 0, 0, 0.05) 55%,
+    transparent 100%
+  );
+}
+
+/* =====================================================
+   DEFAULT TITLE
+===================================================== */
+
+.interest-card-content {
+  position: absolute;
+  z-index: 2;
+
+  right: 24px;
+  bottom: 25px;
+  left: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  transition:
+    opacity 350ms ease,
+    transform 450ms ease;
+}
+
+.interest-card-category {
+  display: block;
+  color: rgba(255, 255, 255, 0.75);
+
+  font-family: Georgia, serif;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 1.4px;
+}
+
+.interest-card-content h3 {
+  max-width: 100%;
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(19px, 1.8vw, 25px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+}
+
+/* =====================================================
+   HOVER OVERLAY
+===================================================== */
+
+.interest-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding: 25px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.65) 45%,
+    rgba(0, 0, 0, 0.96) 100%
+  );
+
+  opacity: 0;
+  transform: translateY(8px);
+
+  transition:
+    opacity 450ms ease,
+    transform 450ms ease;
+
+  pointer-events: none;
+}
+
+.interest-overlay-number {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-family: Georgia, serif;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 1.4px;
+}
+
+.interest-overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.interest-overlay-title {
+  max-width: 100%;
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.interest-description {
+  max-width: 340px;
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.83);
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.interest-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 7px;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 1.8px;
+}
+
+.interest-explore span {
+  font-size: 17px;
+  transition: transform 300ms ease;
+}
+
+/* =====================================================
+   CORNER ARROW
+===================================================== */
+
+.interest-card-arrow {
+  position: absolute;
+  z-index: 4;
+
+  top: 18px;
+  right: 18px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.2);
+
+  font-size: 16px;
+
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+/* =====================================================
+   DESKTOP HOVER — MONOCHROME
+===================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* Colour transitions into complete monochrome */
+
+  .interest-card:hover .interest-image,
+  .interest-card:focus-visible .interest-image {
+    transform: scale(1.06);
+    filter: grayscale(100%);
+  }
+
+  /* Reveal description */
+
+  .interest-card:hover .interest-card-overlay,
+  .interest-card:focus-visible .interest-card-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hide default title */
+
+  .interest-card:hover .interest-card-content,
+  .interest-card:focus-visible .interest-card-content {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  /* Hide corner arrow */
+
+  .interest-card:hover .interest-card-arrow,
+  .interest-card:focus-visible .interest-card-arrow {
+    opacity: 0;
+  }
+
+  .interest-card:hover .interest-explore span {
+    transform: translate(4px, -4px);
+  }
+}
+
+.interest-card:focus-visible {
+  outline: 1px solid #ffffff;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.interests-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 24px;
+  padding: 21px 0 30px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+
+  color: var(--text-muted);
+
+  font-family: Georgia, serif;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1024px) {
+
+  .interests-section {
+    padding: 0 4%;
+  }
+
+  .interests-track {
+    animation-duration: 31s;
+  }
+
+  .interest-card {
+    flex-basis: 38vw;
+  }
+
+  .interest-description {
+    font-size: 13px;
+  }
+}
+
+/* =====================================================
+   MOBILE — TWO CARDS VISIBLE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .interests-section {
+    padding: 0 4%;
+  }
+
+  .interests-topline {
+    padding: 21px 0;
+    font-size: 10px;
+  }
+
+  .interests-header {
+    padding: 29px 0 23px;
+  }
+
+  .interests-header h2 {
+    font-size: clamp(27px, 7vw, 32px);
+    line-height: 1.15;
+  }
+
+  .interests-header p {
+    max-width: 95%;
+    margin-top: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .interests-track {
+    animation-duration: 42s;
+  }
+
+  .interests-group {
+    gap: 10px;
+    padding-right: 10px;
+  }
+
+  /* Two cards fit the viewport */
+
+  .interest-card {
+    flex: 0 0 calc((92vw - 10px) / 2);
+    aspect-ratio: 0.68 / 1;
+    border-radius: 8px;
+  }
+
+  .interest-image {
+    object-position: center;
+
+    /* Keep colour on mobile */
+    filter: grayscale(0%) saturate(1);
+  }
+
+  /* Description always visible on touch screens */
+
+  .interest-card-overlay {
+    padding: 12px;
+
+    opacity: 1;
+    transform: none;
+
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.12) 0%,
+      rgba(0, 0, 0, 0.22) 30%,
+      rgba(0, 0, 0, 0.91) 100%
+    );
+  }
+
+  .interest-overlay-number {
+    top: 12px;
+    left: 12px;
+
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .interest-overlay-content {
+    gap: 8px;
+  }
+
+  .interest-overlay-title {
+    font-size: clamp(13px, 3.5vw, 16px);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+
+  .interest-description {
+    font-size: clamp(10px, 2.65vw, 12px);
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+
+  .interest-explore {
+    display: none;
+  }
+
+  /* Hide desktop-only content */
+
+  .interest-card-content,
+  .interest-card-arrow {
+    display: none;
+  }
+
+  .interests-footer {
+    margin-top: 17px;
+    padding: 17px 0 24px;
+
+    font-size: 8px;
+    letter-spacing: 0.6px;
+  }
+}
+
+/* =====================================================
+   VERY SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+
+  .interests-section {
+    padding: 0 3%;
+  }
+
+  .interest-card {
+    flex-basis: calc((94vw - 10px) / 2);
+  }
+
+  .interest-overlay-content {
+    gap: 6px;
+  }
+
+  .interest-overlay-title {
+    font-size: 13px;
+  }
+
+  .interest-description {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .interest-overlay-number {
+    font-size: 7px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .interests-track {
+    animation: none !important;
+  }
+
+  .interests-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .interests-marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .interest-image,
+  .interest-card-overlay,
+  .interest-card-content,
+  .interest-card-arrow {
+    transition: none !important;
+  }
+}

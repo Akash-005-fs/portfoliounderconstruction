@@ -1,0 +1,524 @@
+
+/* =========================================
+   CONSTRUCTION POPUP
+   Isolated component stylesheet
+========================================= */
+
+.construction-overlay,
+.construction-overlay *,
+.construction-overlay *::before,
+.construction-overlay *::after {
+  box-sizing: border-box;
+}
+
+.construction-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  padding: 16px;
+
+  overflow: hidden;
+
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  animation: cp-overlay-in 300ms ease both;
+}
+
+/* =========================================
+   MAIN POPUP
+========================================= */
+
+.construction-overlay .construction-dialog {
+  position: relative;
+
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
+  max-height: calc(100dvh - 32px);
+
+  padding: 24px 30px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: #f5f3ed;
+  color: #171717;
+
+  border-radius: 5px;
+
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.3);
+
+  animation: cp-dialog-in 500ms
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  scrollbar-width: none;
+}
+
+.construction-overlay .construction-dialog::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.construction-overlay .construction-dialog__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+
+  z-index: 2;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #d2d0c8;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #171717;
+
+  font-size: 23px;
+  font-weight: 300;
+
+  cursor: pointer;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.construction-overlay .construction-dialog__close:hover {
+  background: #171717;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* =========================================
+   TOP LABEL
+========================================= */
+
+.construction-overlay .construction-dialog__label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  color: #777;
+}
+
+.construction-overlay .construction-dialog__dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+
+  border-radius: 50%;
+  background: #8d8b78;
+
+  animation: cp-dot-pulse 2s infinite;
+}
+
+/* =========================================
+   CAT ILLUSTRATION
+========================================= */
+
+.construction-overlay .construction-cat {
+  width: 100%;
+  max-width: 240px;
+  height: 155px;
+
+  margin: 5px auto 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.construction-overlay .construction-cat__svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+
+  overflow: hidden;
+}
+
+/* CAT BODY */
+
+.construction-overlay .construction-cat__swing {
+  transform-box: view-box;
+  transform-origin: 145px 42px;
+
+  animation: cp-cat-swing 3.2s ease-in-out infinite;
+}
+
+/* CAT HEAD */
+
+.construction-overlay .construction-cat__head {
+  transform-origin: 145px 91px;
+
+  animation: cp-cat-head 3.2s ease-in-out infinite;
+}
+
+/* CAT TAIL */
+
+.construction-overlay .construction-cat__tail {
+  transform-origin: 160px 165px;
+
+  animation: cp-cat-tail 1.8s ease-in-out infinite;
+}
+
+/* BLINK */
+
+.construction-overlay .construction-cat__blink {
+  opacity: 0;
+
+  animation: cp-cat-blink 4s infinite;
+}
+
+/* SPARKLES */
+
+.construction-overlay .construction-cat__sparkles {
+  transform-origin: center;
+
+  animation: cp-cat-sparkle 2s ease-in-out infinite;
+}
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.construction-overlay .construction-dialog__message {
+  width: 100%;
+  min-width: 0;
+
+  text-align: center;
+}
+
+.construction-overlay .construction-dialog__eyebrow {
+  display: block;
+
+  margin-bottom: 9px;
+
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8a887e;
+}
+
+.construction-overlay .construction-dialog__message h2 {
+  margin: 0;
+
+  font-size: clamp(44px, 10vw, 60px);
+  font-weight: 600;
+  letter-spacing: -4px;
+  line-height: 1;
+}
+
+.construction-overlay .construction-dialog__message h3 {
+  margin: 10px 0 12px;
+
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+}
+
+.construction-overlay .construction-dialog__description {
+  width: 100%;
+  max-width: 330px;
+
+  margin: 0 auto;
+
+  font-size: 12px;
+  line-height: 1.7;
+  color: #68675f;
+
+  overflow-wrap: break-word;
+}
+
+/* =========================================
+   FUNNY NOTE
+========================================= */
+
+.construction-overlay .construction-dialog__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 18px;
+  padding: 14px;
+
+  background: #e9e6dd;
+
+  text-align: left;
+}
+
+.construction-overlay .construction-dialog__note > span {
+  flex: 0 0 auto;
+
+  font-size: 18px;
+}
+
+.construction-overlay .construction-dialog__note p {
+  min-width: 0;
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.65;
+  color: #55544d;
+
+  overflow-wrap: break-word;
+}
+
+/* THANK YOU */
+
+.construction-overlay .construction-dialog__thanks {
+  margin: 17px 0;
+
+  font-size: 10px;
+  color: #89877e;
+
+  text-align: center;
+}
+
+/* =========================================
+   ACTION BUTTON
+========================================= */
+
+.construction-overlay .construction-dialog__button {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 15px 17px;
+
+  border: none;
+
+  background: #171717;
+  color: #fff;
+
+  font-size: 9px;
+  letter-spacing: 1.3px;
+
+  cursor: pointer;
+
+  transition: background 250ms ease;
+}
+
+.construction-overlay .construction-dialog__button:hover {
+  background: #454545;
+}
+
+.construction-overlay .construction-dialog__button span {
+  flex: 0 0 auto;
+
+  font-size: 17px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.construction-overlay .construction-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 17px;
+
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #99968c;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes cp-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cp-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cp-cat-swing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes cp-cat-head {
+  0%, 100% { transform: rotate(3deg); }
+  50% { transform: rotate(-3deg); }
+}
+
+@keyframes cp-cat-tail {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes cp-cat-blink {
+  0%, 44%, 48%, 100% { opacity: 0; }
+  45%, 47% { opacity: 1; }
+}
+
+@keyframes cp-cat-sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes cp-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* EXIT ANIMATION */
+
+.construction-overlay.is-closing {
+  animation: cp-overlay-out 300ms ease both;
+}
+
+.construction-overlay.is-closing .construction-dialog {
+  animation: cp-dialog-out 300ms ease both;
+}
+
+@keyframes cp-overlay-out {
+  to { opacity: 0; }
+}
+
+@keyframes cp-dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .construction-overlay {
+    padding: 12px;
+  }
+
+  .construction-overlay .construction-dialog {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+
+    padding: 22px 20px;
+  }
+
+  .construction-overlay .construction-cat {
+    max-width: 210px;
+    height: 135px;
+  }
+
+  .construction-overlay .construction-dialog__message h2 {
+    font-size: 48px;
+    letter-spacing: -3px;
+  }
+
+  .construction-overlay .construction-dialog__message h3 {
+    font-size: 17px;
+  }
+
+  .construction-overlay .construction-dialog__description {
+    font-size: 11px;
+  }
+
+  .construction-overlay .construction-dialog__footer {
+    font-size: 7px;
+  }
+}
+
+/* SHORT VIEWPORTS */
+
+@media (max-height: 650px) {
+  .construction-overlay .construction-dialog {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .construction-overlay .construction-cat {
+    height: 105px;
+    max-width: 180px;
+  }
+
+  .construction-overlay .construction-dialog__note {
+    margin-top: 12px;
+    padding: 10px;
+  }
+
+  .construction-overlay .construction-dialog__thanks {
+    margin: 12px 0;
+  }
+
+  .construction-overlay .construction-dialog__footer {
+    margin-top: 12px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .construction-overlay,
+  .construction-overlay .construction-dialog,
+  .construction-overlay .construction-cat__swing,
+  .construction-overlay .construction-cat__head,
+  .construction-overlay .construction-cat__tail,
+  .construction-overlay .construction-cat__blink,
+  .construction-overlay .construction-cat__sparkles,
+  .construction-overlay .construction-dialog__dot {
+    animation: none !important;
+  }
+
+  .construction-overlay .construction-dialog__close,
+  .construction-overlay .construction-dialog__button {
+    transition: none !important;
+  }
+}

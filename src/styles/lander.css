@@ -1,0 +1,899 @@
+
+/* =====================================================
+   AKASH PRADEEP — LANDER
+   Cinematic introduction + main portfolio hero
+===================================================== */
+
+/* =====================================================
+   01. GLOBAL LANDER
+===================================================== */
+
+.lander {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  background: #050505;
+  color: #ffffff;
+
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* =====================================================
+   02. CINEMATIC INTRO SCREEN
+===================================================== */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  width: 100%;
+  height: 100vh;
+
+  background: #050505;
+  overflow: hidden;
+}
+
+/* IMAGE SEQUENCE */
+
+.intro-images {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.intro-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  opacity: 0;
+  transform: scale(1.08);
+
+  transition:
+    opacity 1.2s ease,
+    transform 2.5s ease;
+
+  will-change: opacity, transform;
+}
+
+.intro-image.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* INTRO OVERLAY */
+
+.intro-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: rgba(0, 0, 0, 0.32);
+
+  transition: background 1.5s ease;
+}
+
+/* =====================================================
+   03. INTRO TEXT
+===================================================== */
+
+.intro-content {
+  position: absolute;
+  z-index: 2;
+
+  left: 8%;
+  bottom: 20%;
+
+  max-width: 1000px;
+
+  opacity: 0;
+  transform: translateY(35px);
+
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.intro-eyebrow {
+  margin-bottom: 25px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.intro-content h1 {
+  margin: 0;
+
+  font-size: clamp(42px, 7vw, 105px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -5px;
+}
+
+.intro-content h1 span {
+  display: block;
+}
+
+.intro-description {
+  margin-top: 28px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* NAME REVEAL */
+
+.intro-screen.reveal .intro-content,
+.intro-screen.burst .intro-content,
+.intro-screen.exit .intro-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================================================
+   04. INTRO BOTTOM METADATA
+===================================================== */
+
+.intro-counter {
+  position: absolute;
+  z-index: 3;
+
+  bottom: 35px;
+  left: 8%;
+  right: 8%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* SPINNING SPIRAL */
+
+.intro-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  animation: spiral-spin 2.5s linear infinite;
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.intro-spinner svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes spiral-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* HIDE SPIRAL AFTER NAME REVEAL */
+
+.intro-screen.reveal .intro-spinner,
+.intro-screen.burst .intro-spinner,
+.intro-screen.exit .intro-spinner {
+  opacity: 0;
+  transform: scale(0.5) rotate(180deg);
+}
+
+/* PHOTOGRAPHER CREDIT */
+
+.photographer-credit {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.camera-icon {
+  font-size: 13px;
+  line-height: 1;
+
+  filter: grayscale(1);
+  opacity: 0.85;
+}
+
+/* =====================================================
+   05. SKIP INTRO BUTTON
+===================================================== */
+
+.skip-intro {
+  position: absolute;
+  z-index: 5;
+
+  top: 35px;
+  right: 8%;
+
+  padding: 12px 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+
+  background: transparent;
+  color: #ffffff;
+
+  font-size: 10px;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.skip-intro:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* =====================================================
+   06. INTRO IMAGE ACCELERATION
+===================================================== */
+
+.intro-screen.burst .intro-image {
+  transition:
+    opacity 0.12s linear,
+    transform 0.12s linear;
+}
+
+.intro-screen.burst .intro-overlay {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* INTRO EXIT */
+
+.intro-screen.exit {
+  opacity: 0;
+  transform: scale(1.04);
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   07. MAIN PORTFOLIO CONTAINER
+===================================================== */
+
+.main-lander {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 30px 5%;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #050505;
+  color: #ffffff;
+}
+
+/* =====================================================
+   08. NAVIGATION
+===================================================== */
+
+.lander-nav {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+}
+
+.lander-logo {
+  color: #ffffff;
+  text-decoration: none;
+
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.lander-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.lander-links a,
+.contact-link {
+  color: #ffffff;
+  text-decoration: none;
+
+  font-size: 10px;
+  letter-spacing: 1.5px;
+
+  transition: opacity 0.3s ease;
+}
+
+.lander-links a:hover {
+  opacity: 0.55;
+}
+
+.contact-link {
+  padding: 13px 20px;
+
+  border: 1px solid #777777;
+  border-radius: 3px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: #000000;
+  background: #ffffff;
+}
+
+/* =====================================================
+   09. HERO SECTION
+===================================================== */
+
+.lander-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  min-height: 75vh;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 100px 0;
+
+  background: #050505;
+}
+
+/* =====================================================
+   10. GALAXY BACKGROUND
+===================================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+   IMPORTANT:
+   Galaxy is absolute, not fixed.
+   It belongs ONLY to the hero section.
+*/
+
+.hero-galaxy {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* GALAXY IMAGE */
+
+.hero-galaxy img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  opacity: 0.32;
+  filter: saturate(0.85) brightness(0.85);
+
+  animation: galaxy-drift 35s ease-in-out infinite alternate;
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   DEEP BLACK GALAXY EDGE MASK
+========================================= */
+
+.galaxy-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    /* Centre-to-edge vignette */
+    radial-gradient(
+      ellipse 72% 68% at center,
+      transparent 15%,
+      rgba(5, 5, 5, 0.25) 48%,
+      rgba(5, 5, 5, 0.75) 78%,
+      #050505 100%
+    ),
+
+    /* Left and right edge fading */
+    linear-gradient(
+      90deg,
+      #050505 0%,
+      rgba(5, 5, 5, 0.85) 5%,
+      transparent 28%,
+      transparent 72%,
+      rgba(5, 5, 5, 0.85) 95%,
+      #050505 100%
+    ),
+
+    /* Top and bottom edge fading */
+    linear-gradient(
+      180deg,
+      #050505 0%,
+      rgba(5, 5, 5, 0.8) 6%,
+      transparent 28%,
+      transparent 72%,
+      rgba(5, 5, 5, 0.85) 94%,
+      #050505 100%
+    );
+}
+
+
+/* GALAXY MOVEMENT */
+
+@keyframes galaxy-drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: scale(1.12) translate3d(-1%, 1%, 0);
+  }
+}
+
+/* =====================================================
+   11. BLINKING STARS
+===================================================== */
+
+.hero-stars {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-star {
+  position: absolute;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  box-shadow:
+    0 0 4px rgba(255, 255, 255, 0.8),
+    0 0 10px rgba(255, 255, 255, 0.35);
+
+  animation: star-twinkle 3s ease-in-out infinite;
+}
+
+/* STAR POSITIONS */
+
+.hero-star:nth-child(1) {
+  top: 12%;
+  left: 15%;
+  animation-delay: 0.2s;
+}
+
+.hero-star:nth-child(2) {
+  top: 28%;
+  left: 75%;
+  animation-delay: 1.4s;
+}
+
+.hero-star:nth-child(3) {
+  top: 65%;
+  left: 88%;
+  animation-delay: 0.8s;
+}
+
+.hero-star:nth-child(4) {
+  top: 18%;
+  left: 52%;
+  animation-delay: 2s;
+}
+
+.hero-star:nth-child(5) {
+  top: 78%;
+  left: 30%;
+  animation-delay: 1.1s;
+}
+
+.hero-star:nth-child(6) {
+  top: 42%;
+  left: 92%;
+  animation-delay: 2.4s;
+}
+
+.hero-star:nth-child(7) {
+  top: 8%;
+  left: 86%;
+  animation-delay: 0.5s;
+}
+
+.hero-star:nth-child(8) {
+  top: 85%;
+  left: 62%;
+  animation-delay: 1.8s;
+}
+
+.hero-star:nth-child(9) {
+  top: 48%;
+  left: 68%;
+  animation-delay: 0.9s;
+}
+
+.hero-star:nth-child(10) {
+  top: 32%;
+  left: 35%;
+  animation-delay: 2.1s;
+}
+
+.hero-star:nth-child(11) {
+  top: 72%;
+  left: 12%;
+  animation-delay: 1.5s;
+}
+
+.hero-star:nth-child(12) {
+  top: 22%;
+  left: 95%;
+  animation-delay: 0.6s;
+}
+
+.hero-star:nth-child(13) {
+  top: 55%;
+  left: 48%;
+  animation-delay: 2.7s;
+}
+
+.hero-star:nth-child(14) {
+  top: 90%;
+  left: 80%;
+  animation-delay: 1.2s;
+}
+
+.hero-star:nth-child(15) {
+  top: 5%;
+  left: 38%;
+  animation-delay: 1.9s;
+}
+
+.hero-star:nth-child(16) {
+  top: 60%;
+  left: 22%;
+  animation-delay: 0.4s;
+}
+
+.hero-star:nth-child(17) {
+  top: 38%;
+  left: 82%;
+  animation-delay: 2.3s;
+}
+
+.hero-star:nth-child(18) {
+  top: 15%;
+  left: 65%;
+  animation-delay: 1.6s;
+}
+
+/* STAR ANIMATION */
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 0.95;
+    transform: scale(1.5);
+  }
+}
+
+/* =====================================================
+   12. HERO CONTENT
+===================================================== */
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-label {
+  margin-bottom: 28px;
+
+  color: #aaaaaa;
+
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.lander-hero h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(42px, 7vw, 105px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -5px;
+}
+
+.hero-description {
+  max-width: 480px;
+
+  margin-top: 30px;
+
+  color: #bbbbbb;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.explore-link {
+  display: inline-block;
+
+  margin-top: 35px;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  transition: opacity 0.3s ease;
+}
+
+.explore-link:hover {
+  opacity: 0.55;
+}
+
+.explore-link span {
+  margin-left: 10px;
+}
+
+/* =====================================================
+   13. MAIN FOOTER
+===================================================== */
+
+.lander-footer {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  color: #777777;
+
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* =====================================================
+   14. TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 1024px) {
+  .lander-hero h1 {
+    font-size: clamp(45px, 8vw, 80px);
+  }
+
+  .lander-links {
+    gap: 22px;
+  }
+}
+
+/* =====================================================
+   15. MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 768px) {
+
+  /* INTRO */
+
+  .intro-content {
+    left: 7%;
+    right: 7%;
+    bottom: 22%;
+  }
+
+  .intro-content h1 {
+    font-size: clamp(40px, 10vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .intro-description {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .intro-counter {
+    left: 7%;
+    right: 7%;
+    bottom: 25px;
+  }
+
+  .photographer-credit {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .skip-intro {
+    top: 22px;
+    right: 7%;
+    padding: 10px 13px;
+  }
+
+  /* MAIN PORTFOLIO */
+
+  .main-lander {
+    padding: 22px 5%;
+  }
+
+  /* NAVIGATION */
+
+  .lander-links {
+    display: none;
+  }
+
+  .lander-logo {
+    font-size: 17px;
+  }
+
+  .contact-link {
+    padding: 10px 13px;
+    font-size: 9px;
+  }
+
+  /* HERO */
+
+  .lander-hero {
+    min-height: 75vh;
+    padding: 80px 0;
+  }
+
+  .lander-hero h1 {
+    font-size: clamp(40px, 11vw, 65px);
+    letter-spacing: -2px;
+    line-height: 1.08;
+  }
+
+  .hero-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero-description {
+    max-width: 95%;
+    font-size: 13px;
+  }
+
+  .hero-galaxy img {
+    object-position: center;
+    opacity: 0.27;
+  }
+
+  .hero-stars {
+    opacity: 0.7;
+  }
+
+  /* FOOTER */
+
+  .lander-footer {
+    flex-wrap: wrap;
+    line-height: 2;
+    font-size: 8px;
+  }
+}
+
+/* =====================================================
+   16. SMALL MOBILE SCREENS
+===================================================== */
+
+@media (max-width: 380px) {
+  .intro-content h1 {
+    font-size: 38px;
+  }
+
+  .intro-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .photographer-credit {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .lander-hero h1 {
+    font-size: 38px;
+  }
+
+  .lander-footer {
+    gap: 8px;
+  }
+}
+
+/* =====================================================
+   17. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-galaxy img,
+  .hero-star,
+  .intro-spinner {
+    animation: none !important;
+  }
+
+  .intro-image,
+  .intro-content,
+  .intro-screen {
+    transition-duration: 0.01ms !important;
+  }
+}
